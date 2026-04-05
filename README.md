@@ -48,26 +48,56 @@ This project focuses on detecting spoofing and cyber attacks in EV charging netw
 
 ---
 
-## ▶️ Run the Project
+## ▶️ Running the Project
 
-### 1. Clone the Repository
+Follow these steps to run the complete OCPP Spoofing Detection system:
 
-```bash
-git clone https://github.com/YOUR_USERNAME/ocpp-spoofing-detection-ml.git
-cd ocpp-spoofing-detection-ml
-```
-
-### 2. Install Dependencies
+### 1️⃣ Start Central Server
 
 ```bash
-pip install -r requirements.txt
+python src/server.py
 ```
 
-### 3. Run the Application
+### 2️⃣ Start MITM Proxy (Attack Simulation)
 
 ```bash
-python app.py
+python src/mitm_proxy.py
 ```
+
+### 3️⃣ Start Charging Station Simulator
+
+```bash
+python src/charging_station_simulator.py
+```
+
+### 4️⃣ Launch Dashboard
+
+```bash
+streamlit run app/app.py
+```
+
+---
+
+## ⚠️ Execution Flow
+
+* Start components **in the same order**
+* Keep each running in **separate terminals**
+* The dashboard will display:
+
+  * Real-time logs
+  * Attack detection alerts
+  * Classification results
+
+---
+
+## 🖥️ System Workflow
+
+1. Server handles OCPP communication
+2. MITM proxy intercepts and injects spoofing attacks
+3. Charging simulator generates EV charging data
+4. ML model detects and classifies attacks
+5. Dashboard visualizes results in real time
+
 
 ---
 
